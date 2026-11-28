@@ -82,3 +82,8 @@ nav > :last-child.toc-level {
        for tooltip content. */
     text-wrap: wrap;
 }
+
+/* Tiny separation between footnote backref icon and footnote item text. */
+a.footnote-backref {
+    margin-inline-start: 0.25em;
+}
