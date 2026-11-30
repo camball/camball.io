@@ -86,4 +86,5 @@ nav > :last-child.toc-level {
 /* Tiny separation between footnote backref icon and footnote item text. */
 a.footnote-backref {
     margin-inline-start: 0.25em;
+    text-decoration: none;
 }
