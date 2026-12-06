@@ -1,5 +1,6 @@
-import { loadArticles } from "$lib/articles";
 import { SITE_LINKS } from "@camball/ui/shared/site-links";
+
+import { loadArticles } from "#lib/articles.ts";
 
 export const prerender = true;
 
