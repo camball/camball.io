@@ -1,7 +1,7 @@
 <script lang="ts">
     import "../app.css";
     import { FaviconLinks, SiteMeta } from "@camball/ui/components";
-    import { injectSpeedInsights } from "@vercel/speed-insights/sveltekit";
+    import { injectSpeedInsights } from "@vercel/speed-insights/sveltekit-next";
     import { ModeWatcher } from "mode-watcher";
 
     let { children } = $props();

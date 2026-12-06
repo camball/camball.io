@@ -1,6 +1,7 @@
-import { loadArticles } from "$lib/articles";
-import { escapeXml } from "$lib/xml";
 import { SITE_LINKS } from "@camball/ui/shared/site-links";
+
+import { loadArticles } from "#lib/articles.ts";
+import { escapeXml } from "#lib/xml.ts";
 
 export const prerender = true;
 

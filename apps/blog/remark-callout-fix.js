@@ -8,7 +8,13 @@
  * See https://github.com/pngwn/MDsveX/issues/737
  */
 export default function remarkCalloutFix() {
+    /** @param {any} tree */
     return (tree) => {
+        /**
+         * @param {any} node
+         * @param {any} [parent]
+         * @param {number} [index]
+         */
         const walk = (node, parent, index) => {
             if (node.type === "linkReference" && node.label?.startsWith("!")) {
                 if (parent && typeof index === "number") {
@@ -19,7 +25,9 @@ export default function remarkCalloutFix() {
                 }
             }
             if (node.children) {
-                node.children.forEach((child, i) => walk(child, node, i));
+                node.children.forEach((/** @type {any} */ child, /** @type {number} */ i) =>
+                    walk(child, node, i),
+                );
             }
         };
         walk(tree);

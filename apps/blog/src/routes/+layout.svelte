@@ -2,7 +2,7 @@
     import "../app.css";
     import "prism-themes/themes/prism-vsc-dark-plus.css";
     import { FaviconLinks } from "@camball/ui/components";
-    import { injectSpeedInsights } from "@vercel/speed-insights/sveltekit";
+    import { injectSpeedInsights } from "@vercel/speed-insights/sveltekit-next";
     import { ModeWatcher } from "mode-watcher";
 
     let { children } = $props();

@@ -3,17 +3,22 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
     "@camball/ui": "workspace:*",
-    "@lucide/svelte": "^1.74.0",
+    "@lucide/svelte": "^1.88.0",
     "@r4ai/remark-callout": "^0.6.2",
-    "@vercel/speed-insights": "^2.1.0",
+    "@vercel/speed-insights": "^2.1.1",
     "dayjs": "^1.11.23",
     "mode-watcher": "^1.1.0",
     "prism-themes": "^1.9.0",
@@ -22,21 +27,22 @@
     "rehype-toc": "^3.0.2",
     "remark-footnotes": "2.0.0",
     "remark-gfm": "^4.0.1",
-    "tailwind-variants": "^4.0.2"
+    "tailwind-variants": "^4.1.0"
   },
   "devDependencies": {
-    "@sveltejs/adapter-vercel": "^6.3.4",
-    "@sveltejs/kit": "^2.70.2",
-    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@sveltejs/adapter-vercel": "^7.0.5",
+    "@sveltejs/kit": "^3.5.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.4",
     "mdsvex": "0.12.3",
-    "svelte": "^5.57.3",
-    "svelte-check": "^4.7.8",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "svelte-preprocess-import-assets": "^1.1.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   },
   "//": "Note that mdsvex is locked to 0.12.3. Any higher than that breaks where rehype-toc places the `<nav />`"
 }

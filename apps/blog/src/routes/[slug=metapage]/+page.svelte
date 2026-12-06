@@ -1,10 +1,11 @@
 <script lang="ts">
-    import Header from "$lib/header.svelte";
-    import { captureToc, type TocItem } from "$lib/toc";
-    import TocMenu from "$lib/toc-menu.svelte";
     import { Footer, SiteMeta } from "@camball/ui/components";
     import { Separator } from "@camball/ui/components/ui";
     import { fade } from "svelte/transition";
+
+    import Header from "#lib/header.svelte";
+    import TocMenu from "#lib/toc-menu.svelte";
+    import { captureToc, type TocItem } from "#lib/toc.ts";
 
     import ArticleDate from "../../components/ArticleDate.svelte";
     import Tags from "../../components/Tags.svelte";

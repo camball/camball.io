@@ -1,6 +1,7 @@
 <script lang="ts">
-    import { mountFootnoteTooltips } from "$lib/footnote-tooltip";
     import { Tooltip } from "@camball/ui/components/ui";
+
+    import { mountFootnoteTooltips } from "#lib/footnote-tooltip.ts";
 
     interface Props {
         children?: import("svelte").Snippet;
