@@ -1,6 +1,6 @@
 <script lang="ts">
     import { HeaderDrawerContent, Socials, ThemeToggle } from "@camball/ui/components";
-    import { Drawer } from "@camball/ui/components/ui";
+    import { Drawer, Separator } from "@camball/ui/components/ui";
     import { buttonVariants } from "@camball/ui/components/ui/button";
     import { Menu } from "@lucide/svelte";
     import { mode } from "mode-watcher";
@@ -12,18 +12,14 @@
 </script>
 
 <Drawer.Root direction="top">
-    <Drawer.Trigger>
-        {#snippet child({ props })}
-            <div
-                {...props}
-                class={cn(
-                    buttonVariants({ variant: "ghost" }),
-                    "fixed top-9 right-8 z-50 h-fit border p-1.5 backdrop-blur-xs sm:hidden",
-                )}
-            >
-                <Menu color="#000" size="28" strokeWidth="2.5" class="m-1" />
-            </div>
-        {/snippet}
+    <Drawer.Trigger
+        type="button"
+        class={cn(
+            buttonVariants({ variant: "ghost" }),
+            "fixed top-9 right-8 z-50 h-fit border p-1.5 backdrop-blur-xs sm:hidden",
+        )}
+    >
+        <Menu color="#000" size="28" strokeWidth="2.5" class="m-1" />
     </Drawer.Trigger>
     <HeaderDrawerContent />
 </Drawer.Root>
@@ -44,8 +40,9 @@
             </p>
         {/each}
     </div>
-    <div class="flex items-center space-x-2">
-        <ThemeToggle variant="ghost" />
+    <div class="flex items-center space-x-3">
+        <ThemeToggle class="flex flex-col items-start space-y-0.5 font-mono text-xs" />
+        <Separator orientation="vertical" decorative class="h-6.5! w-0.25! dark:bg-neutral-500" />
         <Socials imageSize="25px" class="space-x-3" />
     </div>
 </div>

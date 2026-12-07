@@ -95,8 +95,13 @@
                 {/each}
             </div>
         </div>
-        <div class="hidden items-center space-x-2 px-2 sm:flex">
-            <ThemeToggle variant="ghost" />
+        <div class="hidden items-center space-x-3 px-2 sm:flex">
+            <ThemeToggle class="flex flex-col items-start space-y-0.5 font-mono text-xs" />
+            <Separator
+                orientation="vertical"
+                decorative
+                class="h-6.5! w-0.25! bg-neutral-300 dark:bg-neutral-600"
+            />
             <Socials imageSize="25px" class="space-x-3" />
         </div>
 
@@ -118,17 +123,16 @@
             </button>
             <Separator orientation="vertical" decorative class="mx-1 h-6! w-0.5!" />
             <Drawer.Root direction="top">
-                <Drawer.Trigger>
-                    {#snippet child({ props })}
-                        <div {...props} class={cn(buttonVariants({ variant: "ghost" }), "p-1")}>
-                            <Menu
-                                color={mode.current === "dark" ? "#EEE" : "#111"}
-                                size="28"
-                                strokeWidth="2.5"
-                                class="m-1"
-                            />
-                        </div>
-                    {/snippet}
+                <Drawer.Trigger
+                    type="button"
+                    class={cn(buttonVariants({ variant: "ghost" }), "p-1")}
+                >
+                    <Menu
+                        color={mode.current === "dark" ? "#EEE" : "#111"}
+                        size="28"
+                        strokeWidth="2.5"
+                        class="m-1"
+                    />
                 </Drawer.Trigger>
                 <HeaderDrawerContent />
             </Drawer.Root>
