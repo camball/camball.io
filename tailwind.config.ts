@@ -18,6 +18,18 @@ export default {
             typography: {
                 DEFAULT: {
                     css: {
+                        "code::before": {
+                            content: '""', // override default of '"`"'
+                        },
+                        "code::after": {
+                            content: '""', // override default of '"`"'
+                        },
+                    },
+                },
+                // Blog article body (prose prose-article). Kept separate from DEFAULT so
+                // prose-sm tooltips are not overridden by article p/li font sizes.
+                article: {
+                    css: {
                         p: {
                             fontSize: rem(BODY_FONT_SIZE_PX),
                         },
@@ -32,11 +44,17 @@ export default {
                             fontSize: rem(21), // default 20
                             fontWeight: "500", // default '600'
                         },
-                        "code::before": {
-                            content: '""', // override default of '"`"'
+                        // mdsvex adds a `p` around footnote contents; unset to preserve the
+                        // default margin from @tailwindcss/typography's `li`.
+                        ".footnotes ol > li > p": {
+                            marginTop: "0",
+                            marginBottom: "0",
                         },
-                        "code::after": {
-                            content: '""', // override default of '"`"'
+                        // In tandem with the above `ol > li > p` fix, ensure side-by-side
+                        // paragraphs in a single footnote still have the 12px vertical gap
+                        // @tailwindcss/typography uses for `> ul > li p` in its default styles.
+                        ".footnotes ol > li > p + p": {
+                            marginTop: rem(12),
                         },
                     },
                 },

@@ -10,20 +10,20 @@ created: 2025-08-15
 modified: 2025-08-15
 ---
 
-**Terraform** is an *Infrastructure as Code (IaC)* tool that lets you write code to provision and manage infrastructure instead of having to manually make changes every time with a cloud provider's CLI or clunky web UI.
+*Terraform* is an _Infrastructure as Code (IaC)_ tool that lets you write code to provision and manage infrastructure instead of having to manually make changes every time with a cloud provider's CLI or clunky web UI.
 
 The benefits of IaC are many: repeatable, idempotent, scalable, and provides a means for distributed team collaboration and visualizing change management. Changes are tracked in VCS and can provide an audit trail.
 
-IMHO—there's literally never a time *not* to use IaC (save yourself), and Terraform is one of the most well known. You also have OpenTofu (FOSS Terraform from the Linux Foundation), AWS CloudFormation and other cloud provider-specific IaC tools, IaC using conventional programming languages like AWS CDK (Cloud Development Kit), and options for K8s-based situations, like Helm.
+IMHO—there's literally never a time _not_ to use IaC (save yourself), and Terraform is one of the most well known. You also have OpenTofu (FOSS Terraform from the Linux Foundation), AWS CloudFormation and other cloud provider-specific IaC tools, IaC using conventional programming languages like AWS CDK (Cloud Development Kit), and options for K8s-based situations, like Helm.
 
 ## Key Terms
 
-- **Providers:** Plugins for clouds/services, e.g., AWS, GCP, Azure, etc.
-- **Resources:** The infrastructure itself, e.g., VMs, buckets, databases, etc.
-- **Variables:** Self-explanatory, lol.
-- **Outputs:** Values returned by Terraform after running.
-- **Modules:** Reusable sets of resources. Conceptually like reusable functions, but for infra.
-- **Remote state:** Store state in a shared backend (S3/GCS/etc.) with **locking** for distributed team access (opposed to state living on a single developer's local machine).
+- *Providers:* Plugins for clouds/services, e.g., AWS, GCP, Azure, etc.
+- *Resources:* The infrastructure itself, e.g., VMs, buckets, databases, etc.
+- *Variables:* Self-explanatory, lol.
+- *Outputs:* Values returned by Terraform after running.
+- *Modules:* Reusable sets of resources. Conceptually like reusable functions, but for infra.
+- *Remote state:* Store state in a shared backend (S3/GCS/etc.) with *locking* for distributed team access (opposed to state living on a single developer's local machine).
   - Common to have something like a `backend "s3"` with bucket + DynamoDB table for locking. Hashicorp also offers Terraform Cloud/Enterprise for this as well.
 
     ```hcl

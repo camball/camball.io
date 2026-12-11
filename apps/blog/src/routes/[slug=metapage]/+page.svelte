@@ -1,11 +1,12 @@
 <script lang="ts">
     import { Footer, SiteMeta } from "@camball/ui/components";
     import { Separator } from "@camball/ui/components/ui";
+    import Toc from "@mdsvex/plugin-toc/Toc.svelte";
     import { fade } from "svelte/transition";
 
     import Header from "#lib/header.svelte";
     import TocMenu from "#lib/toc-menu.svelte";
-    import { captureToc, type TocItem } from "#lib/toc.ts";
+    import { tocItemsFromHeadings } from "#lib/toc.ts";
 
     import ArticleDate from "../../components/ArticleDate.svelte";
     import Tags from "../../components/Tags.svelte";
@@ -21,11 +22,8 @@
     let { data }: Props = $props();
 
     const metadata = $derived(data.metadata);
-
-    // For custom TOC capture on mobile
-    let tocItems: TocItem[] = $state([]);
+    const tocItems = $derived(tocItemsFromHeadings(data.headings));
     let tocOpen = $state(false);
-    const setTocItems = (items: TocItem[]) => (tocItems = items);
 </script>
 
 <SiteMeta
@@ -56,12 +54,12 @@
     </div>
     <Separator />
     <div
-        {@attach captureToc(setTocItems)}
         in:fade|global={{ delay: 150, duration: 350 }}
         out:fade|global={{ duration: 100 }}
         class="m-5 mt-7 mb-10 min-w-0 sm:mx-16 sm:flex sm:flex-row md:mx-32 lg:mx-60"
     >
         <data.mdxComponent />
+        <Toc headings={data.headings} />
     </div>
 </div>
 <Footer />
