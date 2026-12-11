@@ -29,7 +29,7 @@ modified: 2024-09-19
 
 ### REPL
 
-"*Read-Eval-Print Loop*"
+"_Read-Eval-Print Loop_"
 
 Pros:
 
@@ -40,7 +40,7 @@ Cons:
 - State management (ugh)
 - Require user input – 👎 for CI pipelines
 
-**Takeaway**: Consider whether you need to track program state, or if it could be written to disk instead
+*Takeaway*: Consider whether you need to track program state, or if it could be written to disk instead
 
 ---
 
@@ -85,21 +85,21 @@ Consider how your project will scale (adding more CLI options, etc.). Maybe you 
 
 ### Nomenclature
 
-- **Argument**/**Arg**: A value passed to a CLI program to modify functionality or provide required data
-- **Positional Arg**: An arg only specified by its order
-- **Keyword Arg**: A named arg that takes its own arg
-- **Flag**: Implies binary functionality. Either *on* or *off*.
-- **Option**: Refers to a **kwarg** or a **flag**; options should be *optional*, as implied by the name
+- *Argument*/*Arg*: A value passed to a CLI program to modify functionality or provide required data
+- *Positional Arg*: An arg only specified by its order
+- *Keyword Arg*: A named arg that takes its own arg
+- *Flag*: Implies binary functionality. Either _on_ or _off_.
+- *Option*: Refers to a *kwarg* or a *flag*; options should be _optional_, as implied by the name
 
 (all are usually colloquially interchangeable)
 
 ---
 
-| Type                | Example                               | When to Use                              |
-| :------------------ | :------------------------------------ | :--------------------------------------- |
-| Positional; Unnamed | <code>grep "harry&nbsp;potter"</code> | Required, simple/important arguments     |
-| Keyword; Named      | `git commit -m "some text"`           | Optional behaviour requiring a parameter |
-| Flag; Boolean       | `ls -a`                               | Simple on/off                            |
+| Type | Example | When to Use |
+| :--- | :--- | :--- |
+| Positional; Unnamed | <code>grep "harry potter"</code> | Required, simple/important arguments |
+| Keyword; Named | `git commit -m "some text"` | Optional behaviour requiring a parameter |
+| Flag; Boolean | `ls -a` | Simple on/off |
 
 ---
 
@@ -109,13 +109,13 @@ Consider how your project will scale (adding more CLI options, etc.). Maybe you 
 npm run myscript --script-shell /bin/bash --if-present
 ```
 
-| Command                    | Description                                 |
-| :------------------------- | :------------------------------------------ |
-| `npm`                      | Top-level command                           |
-| `run`                      | Subcommand                                  |
-| `myscript`                 | Positional (unnamed) argument               |
+| Command | Description |
+| :--- | :--- |
+| `npm` | Top-level command |
+| `run` | Subcommand |
+| `myscript` | Positional (unnamed) argument |
 | `--script-shell /bin/bash` | Keyword (named) argument w/ value specified |
-| `--if-present`             | Flag (boolean argument)                     |
+| `--if-present` | Flag (boolean argument) |
 
 ---
 
@@ -163,7 +163,7 @@ npm -h
 npm install -h
 ```
 
-Trivially easy: **Support it**. Support it well.
+Trivially easy: *Support it*. Support it well.
 
 Your tools are only as good as their documentation.
 
@@ -176,7 +176,7 @@ Your tools are only as good as their documentation.
 ### Catalog
 
 - Loading-related
-  - \[Parallel] Progress Bar
+  - \[Parallel\] Progress Bar
   - Spinner Wheels
 - Confirmation (simple `[Y/n]`)
 - Select
@@ -212,7 +212,7 @@ Purpose of tool: provide information on words. Goals:
   - Support looking up in [alternate languages](https://github.com/meetDeveloper/freeDictionaryAPI/blob/4f274a853dd7a352aa2a349d1b92624ff18a36a8/modules/utils.js#L10-L27)
 - Print versions of words (plural, prefixed with indefinite article, ordinal numbers)
 - Potentially more actions to take on words down the road...
-- **Question**: What type of CLI tool should we implement, given the above requirements?
+- *Question*: What type of CLI tool should we implement, given the above requirements?
 
 ---
 

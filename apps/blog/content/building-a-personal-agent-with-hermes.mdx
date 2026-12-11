@@ -23,14 +23,16 @@ Bonus points if I can…
 - Interact via voice.
 - Transfer all my prior data from ChatGPT (particularly chat session data).
 
-> [!info]
-> This article is a living document on creating a personal agent for myself. Some items are still in progress and will be added to this article as they are completed. Such topics include…
->
-> - Memory provider setup (beyond Hermes' default)
-> - MCP and tool call integrations
-> - Data backups
-> - ChatGPT data migration
-> - Having the agent send me generated files via Telegram
+:::note
+This article is a living document on creating a personal agent for myself. Some items are still in progress and will be added to this article as they are completed. Such topics include…
+
+- Memory provider setup (beyond Hermes' default)
+- MCP and tool call integrations
+- Data backups
+- ChatGPT data migration
+- Having the agent send me generated files via Telegram
+
+:::
 
 ## Agent Harness
 
@@ -49,10 +51,10 @@ Telegram seems to make the most sense as my primary means of interacting with He
 To get started here…
 
 1. Download the Telegram application on any platform and make an account.
-2. Create a Telegram bot by following [step 1 of these instructions](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram#step-1-create-a-bot-via-botfather). **Note your bot token for later.**
+2. Create a Telegram bot by following [step 1 of these instructions](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram#step-1-create-a-bot-via-botfather). *Note your bot token for later.*
 3. Send `/start` to `@userinfobot` to get your user ID.
 
-As far as the chat model goes, using [**multi-session DM mode**](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram#multi-session-dm-mode-topic) provides something similar to ChatGPT, where we control sessions via "topics". Steps to implement this are…
+As far as the chat model goes, using [*multi-session DM mode*](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram#multi-session-dm-mode-topic) provides something similar to ChatGPT, where we control sessions via "topics". Steps to implement this are…
 
 1. Open @BotFather → Bot Settings for the Hermes bot → Threads Settings → Turn on Threaded Mode.
 2. Type `/topic` in the root DM with the bot to enable it.
@@ -69,18 +71,18 @@ CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O      
 f724dcd38e9b   hermes    0.09%     222.4MiB / 7.565GiB   2.87%     27.4MB / 46.1MB   1.79MB / 289MB   21
 ```
 
-After sending a simple message, memory stayed consistent but CPU jumped to ~3%, which is still real real low. While only crude measurements, they give me some frame of reference for a pricing estimate and necessary system requirements.
+After sending a simple message, memory stayed consistent but CPU jumped to \~3%, which is still real real low. While only crude measurements, they give me some frame of reference for a pricing estimate and necessary system requirements.
 
 At the time of writing, Fly has six different U.S. [regions](https://fly.io/docs/reference/regions/). `lax` (Los Angeles) is right in the middle in terms of pricing, and also happens to be the closest to my location, so I'll go with that. Realistically for my usage, region pricing differences will be negligible.
 
 I'll initially opt for 1 machine, 1 core, shared CPU, 2 GB RAM, in `lax`. I'll add a 1 GB volume for now, and keep the default of 10 GB bandwidth. With this, I [expect](https://fly.io/calculator) the price ceiling to look like:
 
-| Item      | Price  |
-| --------- | ------ |
-| Compute   | $0.83  |
-| Memory    | $11.71 |
-| Volume    | $0.15  |
-| **Total** | $12.70 |
+| Item | Price |
+| --- | --- |
+| Compute | $0.83 |
+| Memory | $11.71 |
+| Volume | $0.15 |
+| *Total* | $12.70 |
 
 To get started, I simply created a Fly account, `brew install flyctl`, and ran the following (following the [Hermes instructions in Fly's docs](https://fly.io/docs/blueprints/hermes-agent-on-fly-io/), modifying as I see fit):
 
@@ -131,21 +133,23 @@ machine_config = "machine_config.json"
 
 \*Note that we disabled volume snapshots (`scheduled_snapshots`) for this Fly app. A data backup solution is still in progress and will be added to this article soon.
 
-> [!info]
-> Note that we enabled scale-to-zero via [auto-suspend](https://fly.io/docs/launch/autostop-autostart/). Fly's concept of suspending a machine enables it to wake faster than if it were entirely stopped. For auto-suspend, note that machines we create are [capped](https://fly.io/docs/reference/suspend-resume/#requirements) at 2 GiB memory. Fly [notes](https://fly.io/docs/blueprints/hermes-agent-on-fly-io/#write-fly-toml) that 4 GB / 2 CPU is recommended when browser tools are active (which are, in our case), but we'll try and make 2 GiB memory work for now.
->
-> We can see this in action in the logs:
->
-> ```log
-> 19:20:19 App cameron-personal-agent has excess capacity, autosuspending machine 48e13eeb573198. 0 out of 1 machines left running (region=lax, process group=app)
-> 19:23:20 Virtual machine has been suspended
-> ```
->
-> Cold starts are quick enough where they shouldn't negatively impact our user experience. Logs for starting the machine from a suspended state show:
->
-> ```text
-> Machine started in 4.331s
-> ```
+:::note
+Note that we enabled scale-to-zero via [auto-suspend](https://fly.io/docs/launch/autostop-autostart/). Fly's concept of suspending a machine enables it to wake faster than if it were entirely stopped. For auto-suspend, note that machines we create are [capped](https://fly.io/docs/reference/suspend-resume/#requirements) at 2 GiB memory. Fly [notes](https://fly.io/docs/blueprints/hermes-agent-on-fly-io/#write-fly-toml) that 4 GB / 2 CPU is recommended when browser tools are active (which are, in our case), but we'll try and make 2 GiB memory work for now.
+
+We can see this in action in the logs:
+
+```log
+19:20:19 App cameron-personal-agent has excess capacity, autosuspending machine 48e13eeb573198. 0 out of 1 machines left running (region=lax, process group=app)
+19:23:20 Virtual machine has been suspended
+```
+
+Cold starts are quick enough where they shouldn't negatively impact our user experience. Logs for starting the machine from a suspended state show:
+
+```text
+Machine started in 4.331s
+```
+
+:::
 
 We also write the referenced `machine_config.json`:
 
@@ -200,12 +204,12 @@ hermes setup
 
 Proceed with the setup wizard's steps as you wish. I answered prompts like the following:
 
-1. **How to set up:** Quick setup
-2. **Model Provider:** Nous Portal (Nous Research subscription)
-    - While there is a free plan, there may or not be any free models available to demo with. I went with the free plan for initial setup and continued to the $20/mo. plan soon after.
-3. **Terminal Backend:** Keep current (local)
-4. **Messaging Platforms:** Set up now; Telegram
-    - Fill in Hermes' prompts with the info from our bot generated [above](#messaging-provider).
+1. *How to set up:* Quick setup
+2. *Model Provider:* Nous Portal (Nous Research subscription)
+   - While there is a free plan, there may or not be any free models available to demo with. I went with the free plan for initial setup and continued to the $20/mo. plan soon after.
+3. *Terminal Backend:* Keep current (local)
+4. *Messaging Platforms:* Set up now; Telegram
+   - Fill in Hermes' prompts with the info from our bot generated [above](#messaging-provider).
 
 We can now chat with Hermes :)
 
@@ -243,10 +247,10 @@ Other integrations I'll set up down the road are…
 - Personal Gmail
 - GitHub, via GitHub MCP
 - Work
-    - Linear: Read-only, via Linear MCP
-    - Slack: Read-only, via Slack MCP
-    - Gmail: Read-only
-    - Potentially work GitHub org access with the right controls in place
+  - Linear: Read-only, via Linear MCP
+  - Slack: Read-only, via Slack MCP
+  - Gmail: Read-only
+  - Potentially work GitHub org access with the right controls in place
 
 ### MCP Setup
 
@@ -274,11 +278,11 @@ Reload MCP servers after adding any with `/reload-mcp`.
 
 ## Final Cost Breakdown
 
-| Item                                           | Price / mo.  |
-| :--------------------------------------------- | :----------- |
-| Cloud VM (Fly Machine)                         | ＜$12.70     |
-| Model Provider (Nous Portal subscription)      | $20.00       |
-| Blob Storage (for data backup) (Cloudflare R2) | $0.00        |
-| **Total**                                      | **＜$32.70** |
+| Item | Price / mo. |
+| :--- | :--- |
+| Cloud VM (Fly Machine) | ＜$12.70 |
+| Model Provider (Nous Portal subscription) | $20.00 |
+| Blob Storage (for data backup) (Cloudflare R2) | $0.00 |
+| *Total* | *＜$32.70* |
 
 In reality, the price should trend toward $20; the monthly price would be $32.70 if my Fly Machine was on the entire month continually, but with scale-to-zero functionality, I'm only charged for when the machine is actually on.

@@ -8,7 +8,7 @@ created: 2022-05-03
 modified: 2022-05-03
 ---
 
-TL;DR: skip to the [very bottom](#the-best-of-all-worlds) to see the best way to create a custom context manager. If you want to follow along as to *why* that is the best way to create a context manager, keep reading from the beginning.
+TL;DR: skip to the [very bottom](#the-best-of-all-worlds) to see the best way to create a custom context manager. If you want to follow along as to _why_ that is the best way to create a context manager, keep reading from the beginning.
 
 ## Defining Context Managers with a Class
 
@@ -42,7 +42,7 @@ print(myCM)
 
 When the above code is run, the following output is produced:
 
-```txt
+```text
 Object myObject being created
 Entering Managed State
 Hello from ContextManager instance myObject
@@ -55,12 +55,12 @@ So what can we learn from this example?
 
 - We implement the `__enter__()` and `__exit__()` dunder methods to properly define a `ContextManager` as a context manager.
 - The order of execution...
-    1. Starts with object instantiation
-    2. Executes `obj.__enter__()`
-    3. Executes the code block within the `with` statement
-    4. Executes `obj.__exit__()`
-    5. Continues code execution after `with` statement. When `obj` goes out of scope/the program ends, `__del__()` is run.
-- As an aside, we implement `__del__()` to show that the object created by the `with` statement persists after the `with` statement ends. The difference is that the *context is no longer managed*.
+  1. Starts with object instantiation
+  2. Executes `obj.__enter__()`
+  3. Executes the code block within the `with` statement
+  4. Executes `obj.__exit__()`
+  5. Continues code execution after `with` statement. When `obj` goes out of scope/the program ends, `__del__()` is run.
+- As an aside, we implement `__del__()` to show that the object created by the `with` statement persists after the `with` statement ends. The difference is that the _context is no longer managed_.
 
 > Note: `__enter__()` does not necessarily have to return `self`; that is just how this example does it. We haven't covered `@contextmanager`-decorated functions yet, but for example, `open(file: str)` from the Python standard library returns a `TextIOWrapper`, which itself implements `__enter__()` and `__exit__()` (or they are implemented in a parent class).
 
@@ -83,7 +83,7 @@ with context_manager("hello"):
 
 Output:
 
-```txt
+```text
 Entering Managed State
 Inside with block
 Exiting Managed State
@@ -116,7 +116,7 @@ def __exit__(self, exception_type, exception_value, exception_traceback) -> bool
 
 Side note: checking `if exception_type is IndexError` may also work, but don't fall prey to [this type checking fallacy](/python-type-checking-fallacy).
 
-A *Real Python* [tutorial](https://realpython.com/python-with-statement/#coding-class-based-context-managers) explains the return value of `__exit__()` very nicely:
+A _Real Python_ [tutorial](https://realpython.com/python-with-statement/#coding-class-based-context-managers) explains the return value of `__exit__()` very nicely:
 
 > If the `.__exit__()` method returns `True`, then any exception that occurs in the `with` block is swallowed and the execution continues at the next statement after `with`. If `.__exit__()`returns `False`, then exceptions are propagated out of the context. This is also the default behavior when the method doesn’t return anything explicitly. You can take advantage of this feature to encapsulate exception handling inside the context manager.
 

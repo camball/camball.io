@@ -18,7 +18,7 @@ What actually is a Content Delivery Network (CDN)?
 - Modern CDNs act as a [reverse proxy](https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/) regardless of the data origin, often handling additional functionality like TLS termination, typical API gateway responsibilities (e.g., rate limiting), DDoS mitigation, and other edge computing functionality.
   - Older CDN approaches required re-writing URLs to dedicated servers (e.g., your app lives at `www.example.com`, whereas static assets live at `cdn.example.com`). Modern CDNs work at a DNS level, where, for example, `https://www.example.com/images/shoe.jpg` would resolve `www.example.com` to Cloudflare's CDN instead of an app server. While Cloudflare popularised this approach, all modern CDN providers support this.
 
-I find that there are two broad ways CDNs are used, differing in the *origin of the data being cached*. These approaches aren't mutually exclusive, as we'll see in a final "multi-origin" CDN implementation.
+I find that there are two broad ways CDNs are used, differing in the _origin of the data being cached_. These approaches aren't mutually exclusive, as we'll see in a final "multi-origin" CDN implementation.
 
 ## Object Storage-backed CDN
 
@@ -26,7 +26,7 @@ With the CDN sitting in front of an object storage origin, a CDN acts as a globa
 
 > We exist to help kill egregious cloud egress fees.[^1]
 
-**How it works:** The CDN is configured with some sort of object storage as its origin. When a client requests an asset, the CDN returns the asset immediately if it has it cached, or if not, pulls directly from object storage (incurring egress) and caches it for future cache hits. Using the official [CloudFront Terraform module](https://registry.terraform.io/modules/terraform-aws-modules/cloudfront/aws/latest), this would look something like the following:
+*How it works:* The CDN is configured with some sort of object storage as its origin. When a client requests an asset, the CDN returns the asset immediately if it has it cached, or if not, pulls directly from object storage (incurring egress) and caches it for future cache hits. Using the official [CloudFront Terraform module](https://registry.terraform.io/modules/terraform-aws-modules/cloudfront/aws/latest), this would look something like the following:
 
 ```hcl
 module "cdn" {
@@ -58,7 +58,7 @@ module "cdn" {
 
 In this sense, a CDN sits in front of an application server, not just in front of object storage. This more modern approach can cache far more than just static assets; CDNs cache entire generated HTML pages, JSON responses, and other cacheable dynamic content.
 
-**How it works:** Clients send requests to the CDN, and if the request isn't already cached at the edge location serving the client, the CDN forwards the request through to the app server. The app server returns the response like normal, and the CDN caches the response for next time (assuming the request is cacheable per the configured cache rules).
+*How it works:* Clients send requests to the CDN, and if the request isn't already cached at the edge location serving the client, the CDN forwards the request through to the app server. The app server returns the response like normal, and the CDN caches the response for next time (assuming the request is cacheable per the configured cache rules).
 
 An example [CloudFront Terraform module](https://registry.terraform.io/modules/terraform-aws-modules/cloudfront/aws/latest) usage with multiple origins configured for multiple cache behaviours could look like:
 
@@ -112,4 +112,4 @@ The two origins shown above aren't mutually exclusive, as we saw in the final mu
 
 A natural progression from learning about CDNs is to think about how since CDN-providers already have edge servers around the globe, it makes total sense why they've naturally expanded into edge computing services (e.g., Cloudflare Workers). We'll save that for a future article :)
 
-[^1]: https://www.cloudflare.com/products/cdn/, retrieved June 28, 2026
+[^1]: <https://www.cloudflare.com/products/cdn/>, retrieved June 28, 2026

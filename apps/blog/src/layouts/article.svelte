@@ -1,21 +1,17 @@
 <script lang="ts">
     import { Tooltip } from "@camball/ui/components/ui";
 
-    import { mountFootnoteTooltips } from "#lib/footnote-tooltip.ts";
-
     interface Props {
         children?: import("svelte").Snippet;
+        [key: string]: unknown;
     }
 
-    let { children }: Props = $props();
+    let { children, ..._metadata }: Props = $props();
 </script>
 
 <main class="min-w-0 font-sans sm:basis-3/4">
     <Tooltip.Provider delayDuration={50}>
-        <article
-            class="prose dark:prose-invert w-full max-w-3xl min-w-0 text-pretty"
-            {@attach mountFootnoteTooltips()}
-        >
+        <article class="prose prose-article dark:prose-invert w-full max-w-3xl min-w-0 text-pretty">
             {@render children?.()}
         </article>
     </Tooltip.Provider>

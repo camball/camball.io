@@ -15,14 +15,9 @@ Supports...
 - [Lucide](https://lucide.dev) Icons
 - [TailwindCSS](https://tailwindcss.com) for Styling
 - Blog
-  - [mdsvex](https://mdsvex.pngwn.io) for markdown rendering (and svelte [mdx](https://mdxjs.com) support)
+  - [mdsvex](https://mdsvex.pngwn.io) for markdown rendering
   - [Tailwind Typography](https://github.com/tailwindlabs/tailwindcss-typography) for content styling
   - [prism-themes](https://github.com/prismjs/prism-themes) for syntax highlighting
-  - [remark-gfm](https://github.com/remarkjs/remark-gfm) for GFM (GitHub Flavored Markdown) support
-  - [remark-callout](https://github.com/r4ai/remark-callout) for markdown callout support
-  - [rehype-slug](https://github.com/rehypejs/rehype-slug) for auto-adding `id`s to headings
-  - [rehype-autolink-headings](https://github.com/rehypejs/rehype-autolink-headings) for auto-adding anchor tags to headings
-  - [rehype-toc](https://github.com/JS-DevTools/rehype-toc) for auto-generating a table of contents
 - Deployed on [Vercel](https://vercel.com/home)
 - Registered the `camball.io` domain with [Cloudflare Registrar](https://www.cloudflare.com/en-gb/products/registrar/)
 
@@ -43,4 +38,12 @@ pnpm dev:main
 
 # Run the blog (`blog.camball.io`)
 pnpm dev:blog
+```
+
+## Markdown Transformation
+
+While I write blog articles in [OFM](https://obsidian.md/help/obsidian-flavored-markdown) (basically GFM), the blog's MDsveX [parser](https://github.com/pngwn/MDsveX/tree/main/packages/parse) requires [PFM](https://github.com/pngwn/MDsveX/blob/main/PFM.md). MDsveX exports a [migration package](https://github.com/pngwn/MDsveX/tree/main/packages/migrate) that is used in a transformation script that will be used once on incoming markdown (exactly once; it's not idempotent). The script prints any warnings to stdout.
+
+```sh
+pnpm --filter @camball/blog migrate-markdown <file_1.mdx file_2.mdx ...>
 ```

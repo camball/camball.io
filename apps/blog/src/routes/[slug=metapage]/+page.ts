@@ -20,6 +20,7 @@ export const load: PageLoad = async ({ params }) => {
         return {
             slug: params.slug,
             metadata: mdxSvelteComponent.metadata,
+            headings: mdxSvelteComponent.plugin_data?.toc?.headings ?? [],
             mdxComponent: mdxSvelteComponent.default,
         };
     } catch (e) {

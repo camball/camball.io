@@ -45,8 +45,8 @@ I wish there were a TL;DR I could provide for this article, but that would be a 
 - [`starship`](https://starship.rs) shell prompt
 - Neovim for our text editor—the star of the show. We'll be turning it into a full-fledged IDE via plugins and configuration.
 - `tmux` + `tpack` (for managing plugins). Tmux does two things:
-    1. Multiplexes a single terminal session.[^2]
-    2. Lets us edit in a tmux session, which lets us attach and detach from the session freely. Our code editing session is opened in a background process that we attach or detach from freely, meaning we are no longer bound by a Ghostty process' lifetime.
+  1. Multiplexes a single terminal session.[^2]
+  2. Lets us edit in a tmux session, which lets us attach and detach from the session freely. Our code editing session is opened in a background process that we attach or detach from freely, meaning we are no longer bound by a Ghostty process' lifetime.
 - [`tmuxinator`](https://github.com/tmuxinator/tmuxinator) is a declarative way of managing projects in tmux.[^3]
 
 Other than Ghostty[^4], we can install the above + some required terminal tools in one `brew` command:
@@ -55,8 +55,9 @@ Other than Ghostty[^4], we can install the above + some required terminal tools 
 brew install neovim tmux tpack tmuxinator fzf fd rg tree-sitter
 ```
 
-> [!NOTE]
-> This article assumes macOS, although most things here should be fine on Linux, subject to some tweaking.
+:::note
+This article assumes macOS, although most things here should be fine on Linux, subject to some tweaking.
+:::
 
 ## Terminal Emulator
 
@@ -66,8 +67,9 @@ Below is my Ghostty configuration; it's mostly for looks, but some customises fu
 
 To enable cursor movement animation, you'll need to install [cursor-shaders](https://github.com/sahaj-b/cursor-shaders) according to the [install instructions in the repo](https://github.com/sahaj-b/cursor-shaders#ghostty).
 
-> [!TIP]
-> You'll want to install a [Nerd Font](https://www.nerdfonts.com/) to have nice dev icons and ligatures. Oftentimes these come in different forms: a standard form, a "Mono" form, and a "Propo" form. You'll want the standard variant, which Ghostty supports [very well](https://mitchellh.com/writing/grapheme-clusters-in-terminals). The characters will still be monospaced, despite it not being the one ending in "Mono".
+:::tip
+You'll want to install a [Nerd Font](https://www.nerdfonts.com/) to have nice dev icons and ligatures. Oftentimes these come in different forms: a standard form, a "Mono" form, and a "Propo" form. You'll want the standard variant, which Ghostty supports [very well](https://mitchellh.com/writing/grapheme-clusters-in-terminals). The characters will still be monospaced, despite it not being the one ending in "Mono".
+:::
 
 ```toml
 # Theme
@@ -146,8 +148,9 @@ We will use [tpack](https://github.com/tmuxpack/tpack). It's written in Go, whic
 
 I don't want any sort of tmux status bar, as it makes the screen busy when used with vim's status bar, but also is simply visual clutter; there's no need for it. We will preview and switch between tmux windows via `<Prefix>w`.
 
-> [!NOTE]
-> Tmux was always a bit confusing to me, until I properly learned the difference between a session, windows, and panes. [This guide](https://pragmaticpineapple.com/gentle-guide-to-get-started-with-tmux/) was instrumental for my learning.
+:::note
+Tmux was always a bit confusing to me, until I properly learned the difference between a session, windows, and panes. [This guide](https://pragmaticpineapple.com/gentle-guide-to-get-started-with-tmux/) was instrumental for my learning.
+:::
 
 The following is my tmux config, built with help from many sources.[^5][^6][^7][^8]
 
@@ -220,7 +223,7 @@ windows:
 
 We'll have the following config file structure:
 
-```text
+```shellsession
 $ tree
 ~/.config/nvim
 ├── init.lua
@@ -235,7 +238,7 @@ $ tree
         └── ...
 ```
 
-One note is that for plugins, we'll be naming the plugin files according to the *function they accomplish* rather than by the name of the plugin they install. I prefer this philosophy because there may come a day where we choose to update a specific plugin that accomplishes a specific goal for us, but the goal itself doesn't change. Likewise, certain functions/goals may require more than one plugin, and we can scope them to the same flat config file to keep organised. See what I mean in the [`plugins/` directory in my dotfiles repo](https://github.com/camball/dotfiles/tree/main/.config/nvim/lua/plugins).
+One note is that for plugins, we'll be naming the plugin files according to the _function they accomplish_ rather than by the name of the plugin they install. I prefer this philosophy because there may come a day where we choose to update a specific plugin that accomplishes a specific goal for us, but the goal itself doesn't change. Likewise, certain functions/goals may require more than one plugin, and we can scope them to the same flat config file to keep organised. See what I mean in the [`plugins/` directory in my dotfiles repo](https://github.com/camball/dotfiles/tree/main/.config/nvim/lua/plugins).
 
 ## Neovim package manager
 
@@ -268,16 +271,16 @@ fzf-lua is a generic picker and can do much more than simply find and grep files
 
 ## Buffer management
 
-We'll also use fzf-lua to power buffer management. Many Neovim "distros" include some sort of "tab" concept (one buffer ⇔ one "tab") that fights vim's native buffer/window/tab model, so we'll intentionally **not** include something like [barbar.nvim](https://github.com/romgrk/barbar.nvim). We'll map `<Leader>fb` to `FzfLua buffers` so that we never have to worry about "managing" open files ourselves; we always fuzzy find for everything. Buffers are a part of vim's power, and it took me a bit to [understand](https://stackoverflow.com/a/26710166/14708097) that.
+We'll also use fzf-lua to power buffer management. Many Neovim "distros" include some sort of "tab" concept (one buffer ⇔ one "tab") that fights vim's native buffer/window/tab model, so we'll intentionally _not_ include something like [barbar.nvim](https://github.com/romgrk/barbar.nvim). We'll map `<Leader>fb` to `FzfLua buffers` so that we never have to worry about "managing" open files ourselves; we always fuzzy find for everything. Buffers are a part of vim's power, and it took me a bit to [understand](https://stackoverflow.com/a/26710166/14708097) that.
 
 ## LSP management
 
 Our goal here is to have a declarative and minimal way of installing and managing LSPs (installing, updating, etc.). We handle this via a few different parts:
 
-- **Neovim's native LSP client:** Receives info from language servers to provide to Neovim as an LSP client. Built in to Neovim.
-- **[nvim-lspconfig](https://github.com/neovim/nvim-lspconfig):** For any installed LSP, provides server configurations to the aforementioned Neovim LSP client.
-- **[Mason](https://github.com/mason-org/mason.nvim):** Package manager for installing and updating LSPs themselves. Used the [recommended declarative setup for lazy.nvim](https://github.com/mason-org/mason.nvim#recommended-setup-for-lazynvim). Open the GUI with `:Mason`.
-- **[mason-lspconfig](https://github.com/mason-org/mason-lspconfig.nvim):** From the docs, "translate between `nvim-lspconfig` server names and `mason.nvim` package names" and automatically `vim.lsp.enable()` installed servers.
+- _Neovim's native LSP client:_ Receives info from language servers to provide to Neovim as an LSP client. Built in to Neovim.
+- _[nvim-lspconfig](https://github.com/neovim/nvim-lspconfig):_ For any installed LSP, provides server configurations to the aforementioned Neovim LSP client.
+- _[Mason](https://github.com/mason-org/mason.nvim):_ Package manager for installing and updating LSPs themselves. Used the [recommended declarative setup for lazy.nvim](https://github.com/mason-org/mason.nvim#recommended-setup-for-lazynvim). Open the GUI with `:Mason`.
+- _[mason-lspconfig](https://github.com/mason-org/mason-lspconfig.nvim):_ From the docs, "translate between `nvim-lspconfig` server names and `mason.nvim` package names" and automatically `vim.lsp.enable()` installed servers.
 
 We install and configure all of these in a single scoped config file (`~/.config/nvim/lua/plugins/mason-lspconfig.lua`):
 
@@ -310,8 +313,9 @@ return {
 }
 ```
 
-> [!NOTE]
-> We intentionally excluded formatters from the above config; those will be installed in a related, but separate way, discussed [below](#formatting).
+:::note
+We intentionally excluded formatters from the above config; those will be installed in a related, but separate way, discussed [below](#formatting).
+:::
 
 We specify `nvim-lspconfig` identifiers in the `ensure_installed` block and our setup will automatically take care of installing and configuring them. I installed LSPs, formatters, and linters for Lua, various web languages, and Python. View the full list [here](https://github.com/neovim/nvim-lspconfig/blob/master/doc/configs.md).
 
@@ -467,13 +471,22 @@ I wanted a filetree for easier exploration of new project structures. Debated ad
 
 This is mostly for looks, but is helpful to always have a couple things at a glance, such as the filename and current git branch. I keep mine pretty minimal. Went with [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) and customised to my liking, based on their [bubbles](https://github.com/nvim-lualine/lualine.nvim/blob/master/examples/bubbles.lua) example, but using our configured earthsong theme.
 
-[^1]: "Simplicity is prerequisite for reliability" ~Edsger Dijkstra
-[^2]: Note that while Ghostty has native support for "splits", these are effectively ephemeral and will need to be remade any time we want to open our project in a new Ghostty tab. We have effectively no way of declaring several splits and being able to spin up that same configuration across multiple terminal windows. For this reason, we use tmux and `tmuxinator`. See [*Ghostty + tmux - The Productivity Setup I Actually Use*](https://samuellawrentz.com/blog/ghostty-tmux-productivity/) by Samuel Lawrentz for a better understanding here.
-[^3]: For understanding why we'd want `tmuxinator`, think of what our situation looks like *without* `tmuxinator`. We'd need to create a custom shell script with a bunch of imperative commands such as `tmux new-session -d -s zrok`, then `tmux rename-window -t zrok:0 'frontend'`, followed by `tmux send-keys -t zrok:0 'zrok share public 8080' C-m`. Shell scripts like that are usually very flaky; much nicer to do this declaratively.
+[^1]: "Simplicity is prerequisite for reliability" \~Edsger Dijkstra
+
+[^2]: Note that while Ghostty has native support for "splits", these are effectively ephemeral and will need to be remade any time we want to open our project in a new Ghostty tab. We have effectively no way of declaring several splits and being able to spin up that same configuration across multiple terminal windows. For this reason, we use tmux and `tmuxinator`. See [_Ghostty + tmux - The Productivity Setup I Actually Use_](https://samuellawrentz.com/blog/ghostty-tmux-productivity/) by Samuel Lawrentz for a better understanding here.
+
+[^3]: For understanding why we'd want `tmuxinator`, think of what our situation looks like _without_ `tmuxinator`. We'd need to create a custom shell script with a bunch of imperative commands such as `tmux new-session -d -s zrok`, then `tmux rename-window -t zrok:0 'frontend'`, followed by `tmux send-keys -t zrok:0 'zrok share public 8080' C-m`. Shell scripts like that are usually very flaky; much nicer to do this declaratively.
+
 [^4]: Ghostty can be installed as a [Homebrew cask](https://github.com/Homebrew/homebrew-cask), but I prefer to let Ghostty handle its own auto-update functionality.
+
 [^5]: Dreams of Code – [Tmux has forever changed the way I write code.](https://youtu.be/DzNmUNvnB04)
+
 [^6]: Ham Vocke – [Make tmux Pretty and Usable](https://hamvocke.com/blog/a-guide-to-customizing-your-tmux-conf/)
+
 [^7]: Sam Bernheim – [Customizing Tmux](https://hackernoon.com/customizing-tmux-b3d2a5050207)
+
 [^8]: Vimothee – [tmux.conf that gets the job done](https://youtu.be/M5FLi05_ePk)
-[^9]: I really tried to make this work, but simply couldn't. In short, in Ghostty, I could get things to look fine on *either* my Macbook's built-in retina display, *or* my Samsung Odyssey G9 monitor. I could get things to look flawless on my Macbook's display by setting the Ghostty settings `adjust-underline-position = 6` and `adjust-underline-thickness = 1` and changing the `indent-blankline.nvim` indent character with `char = "▏"` (eighth-width box drawing character) instead of the default quarter-width character. I didn't love the idea of modifying Ghostty's global underline rendering behaviour, but it looked decent across a variety of tests on my Macbook's screen. It wasn't until testing on my external monitor that I found the underline to be a few pixels thicker than it was on the Macbook screen (I am no expert, but I believe this is due to differing pixel densities (I don't believe my external monitor is scaled at all)).
+
+[^9]: I really tried to make this work, but simply couldn't. In short, in Ghostty, I could get things to look fine on _either_ my Macbook's built-in retina display, _or_ my Samsung Odyssey G9 monitor. I could get things to look flawless on my Macbook's display by setting the Ghostty settings `adjust-underline-position = 6` and `adjust-underline-thickness = 1` and changing the `indent-blankline.nvim` indent character with `char = "▏"` (eighth-width box drawing character) instead of the default quarter-width character. I didn't love the idea of modifying Ghostty's global underline rendering behaviour, but it looked decent across a variety of tests on my Macbook's screen. It wasn't until testing on my external monitor that I found the underline to be a few pixels thicker than it was on the Macbook screen (I am no expert, but I believe this is due to differing pixel densities (I don't believe my external monitor is scaled at all)).
+
 [^10]: Blink completions are [supposed to as well](https://github.com/saghen/blink.cmp/blob/v1.10.2/doc/configuration/reference.md#completion-menu), but weren't working for me, so I added a fix to blink's config directly.

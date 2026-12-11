@@ -10,25 +10,26 @@ created: 2024-07-13
 modified: 2026-08-13
 ---
 
-> [!NOTE]
-> **Edit (August 2026):** I no longer recommend the approach outlined in this article, due to it being a non-standard monorepo structure.
->
-> The non-standard approach outlined here does provide surface-level simplicity, but is outweighed by the following downsides:
->
-> - Harder for both humans and AI agents to reason quickly about.
-> - Requires frequent re-engineering when a framework or dependency update is released.
-> - Relies on a feature that has been formally [deprecated](https://github.com/sveltejs/kit/issues/14151) by the Svelte team.
->
-> **Solution:** Use [pnpm workspaces](https://pnpm.io/workspaces) instead, combined with Vercel's [Skipping Unaffected Projects](https://vercel.com/docs/monorepos#skipping-unaffected-projects) feature for monorepos (to only build/deploy specific changes, instead of the entire monorepo). Use a local package for shared code, like the following `package.json`:
->
-> ```json
-> "dependencies": {
->   "@example/ui": "workspace:*",
->   ...,
-> }
-> ```
->
-> The original article can be found below for posterity.
+:::note
+*Edit (August 2026):* I no longer recommend the approach outlined in this article, due to it being a non-standard monorepo structure.
+
+The non-standard approach outlined here does provide surface-level simplicity, but is outweighed by the following downsides:
+
+- Harder for both humans and AI agents to reason quickly about.
+- Requires frequent re-engineering when a framework or dependency update is released.
+- Relies on a feature that has been formally [deprecated](https://github.com/sveltejs/kit/issues/14151) by the Svelte team.
+
+*Solution:* Use [pnpm workspaces](https://pnpm.io/workspaces) instead, combined with Vercel's [Skipping Unaffected Projects](https://vercel.com/docs/monorepos#skipping-unaffected-projects) feature for monorepos (to only build/deploy specific changes, instead of the entire monorepo). Use a local package for shared code, like the following `package.json`:
+
+```json
+"dependencies": {
+  "@example/ui": "workspace:*",
+  ...,
+}
+```
+
+The original article can be found below for posterity.
+:::
 
 ---
 
@@ -53,7 +54,7 @@ We'll be following a monorepo structure—i.e., one repository that contains mul
 
 Instead of having a top-level `src/` directory, we'll have a top-level `apps/` directory. `apps/` will contain directories containing a shared directory (`lib`) and subdirectories for each subproject:
 
-```txt
+```text
 apps
 ├── blog
 │   ├── src
@@ -102,7 +103,7 @@ export default config;
 
 ### Asset Handling
 
-Originally, I was storing all images under the template-provided root-level `static/` directory. In my new monorepo setup, under `lib`, I created an `assets` directory to contain assets for my entire site. Technically I could separate which assets are used by site, but I really would rather have all my assets in one central place for simplicity, so this is the route I'm taking for now. At the end of the day, I'm only going with a monorepo to separate my Vercel deployments by subdirectory to deploy subprojects to unique subdomains ***for aesthetic reasons***, lol. I just think `blog.mysite.io` looks better than `mysite.io/blog`, and I also think it's more memorable to users of my site. I digress.
+Originally, I was storing all images under the template-provided root-level `static/` directory. In my new monorepo setup, under `lib`, I created an `assets` directory to contain assets for my entire site. Technically I could separate which assets are used by site, but I really would rather have all my assets in one central place for simplicity, so this is the route I'm taking for now. At the end of the day, I'm only going with a monorepo to separate my Vercel deployments by subdirectory to deploy subprojects to unique subdomains **for aesthetic reasons**, lol. I just think `blog.mysite.io` looks better than `mysite.io/blog`, and I also think it's more memorable to users of my site. I digress.
 
 As described in the above section, we installed [svelte-preprocess-import-assets](https://www.npmjs.com/package/svelte-preprocess-import-assets), and with our images stored in our `$lib/assets` directory, we can simply modify our code to use images in the following manner, no imports required:
 
@@ -113,7 +114,7 @@ As described in the above section, we installed [svelte-preprocess-import-assets
 
 For things like favicons, we can use Svelte's `<svelte:head>` feature for inserting elements into the document `<head>` from a `.svelte` file (instead of sourcing from `static/` via `%sveltekit.assets%` in a raw `app.html` file). This enables us to store favicon images under `lib/assets` (removing the need for the `static/` directory entirely), and in each subproject's root `layout.tsx`, we can reference the favicons like any other images:
 
-```svelte
+```html
 <svelte:head>
     <link rel="icon" type="image/svg+xml" href="$lib/assets/favicon.svg" />
     <link rel="icon" type="image/png" sizes="16x16" href="$lib/assets/favicon_16.png" />
@@ -197,7 +198,7 @@ I followed the same structure for running `npm run lint` concurrently, but don't
 
 I had a `tsconfig.json` in my root directory, and simply had to copy it to under each subproject directory with no modifications. I.e.,
 
-```txt
+```text
 apps
 ├── blog
 │   ├── src
