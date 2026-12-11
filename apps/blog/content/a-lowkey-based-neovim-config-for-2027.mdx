@@ -7,7 +7,7 @@ tags:
 description: A functional, performant, and aesthetically-pleasing Neovim config, from scratch.
 author: Cameron Ball
 created: 2026-11-29
-modified: 2026-11-29
+modified: 2026-12-11
 ---
 
 Happy holidays!
@@ -170,8 +170,8 @@ set -g prefix C-a
 bind C-a send-prefix
 
 # Split panes using | and - instead of " and %, respectively
-bind | split-window -h
-bind - split-window -v
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
 unbind '"'
 unbind %
 
@@ -272,6 +272,8 @@ fzf-lua is a generic picker and can do much more than simply find and grep files
 ## Buffer management
 
 We'll also use fzf-lua to power buffer management. Many Neovim "distros" include some sort of "tab" concept (one buffer ⇔ one "tab") that fights vim's native buffer/window/tab model, so we'll intentionally _not_ include something like [barbar.nvim](https://github.com/romgrk/barbar.nvim). We'll map `<Leader>fb` to `FzfLua buffers` so that we never have to worry about "managing" open files ourselves; we always fuzzy find for everything. Buffers are a part of vim's power, and it took me a bit to [understand](https://stackoverflow.com/a/26710166/14708097) that.
+
+One annoyance I found is if I have two windows open side-by-side, each with multiple buffers opened in it (in terms of a mental model at least), and I `:bd` one of the buffers, it closes the window itself instead of displaying the last open buffer in that window. To have a bit more intuitive window management, we'll introduce [mini.bufremove](https://github.com/nvim-mini/mini.bufremove) and map its smart buffer removal function to `<Leader>bd`.
 
 ## LSP management
 
@@ -430,11 +432,17 @@ vim.keymap.set("n", "<leader>/", "<cmd>nohlsearch<CR>", {
 
 ## Git Integration
 
-I used to use the GitLens VS Code extension and enjoyed how it'd show me git blame info for the current line, and it's nice to have visual cues for changed lines. [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) handles this perfectly in Neovim. The 1000 ms default delay time felt laggy to me, so I decreased it to 100 ms. Popups gains a border for visual clarity from our global `vim.opt.winborder = "rounded"` we added to `init.lua`. We map the following keybinds:
+I used to use the GitLens VS Code extension and enjoyed how it'd show me git blame info for the current line, and it's nice to have visual cues for changed lines. [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) handles this perfectly in Neovim. The 1000 ms default delay time felt laggy to me, so I decreased it to 100 ms. Popups gain a border for visual clarity from our global `vim.opt.winborder = "rounded"` we added to `init.lua`. We map the following keybinds:
 
 - `<Leader>gb`: See blame info for current line
 - `<Leader>gB`: Open the blame view/buffer for the full file
 - `<Leader>gp`: See what changed on the current line (more accurately, the current "hunk", the contiguous group of changes under the cursor)
+
+## Git Diff Review
+
+I've always used native `git {diff,show}` (using [delta](https://github.com/dandavison/delta) for cleaner visuals), but [hunk](https://github.com/modem-dev/hunk) has opened my eyes: it's incredible. For larger amounts of code, a raw CLI program just doesn't cut it like a GUI or TUI can. `hunk {diff,show}` provides a tree of changed files, as well as convenient [keybindings](https://www.hunk.dev/docs/start/keyboard-and-mouse/#navigate-the-review), namely for navigating between changed files (`,` / `.`) and changed hunks (`[` / `]`). The sidebar showing the file tree is invaluable for quickly grokking large sets of changes.
+
+Setting `theme = "terminal"` effectively inherits the earthsong theme even though it's not built-in (full config [available](https://github.com/camball/dotfiles/blob/main/.config/hunk/config.toml) in my dotfiles repo). Lastly, I don't want to have to think about a separate program, so I'll override my usual `gd` and `gsh` aliases to be `hunk diff` and `hunk show` (respectively) instead of their git counterparts, keeping a familiar git workflow.
 
 ## Diagnostic Info
 
