@@ -84,3 +84,25 @@ h4 {
 a[role="doc-backlink"] {
     text-decoration: none;
 }
+
+/* medium-zoom overlay is appended to body; variables must live on :root */
+:root {
+    --image-zoom-background: hsl(var(--background) / 0.7);
+}
+
+.medium-zoom-overlay {
+    z-index: 100;
+    -webkit-backdrop-filter: blur(3.5px);
+    backdrop-filter: blur(3.5px);
+}
+
+.medium-zoom-image--opened {
+    z-index: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .medium-zoom-overlay {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}

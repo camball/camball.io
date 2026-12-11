@@ -20,6 +20,7 @@
     "@lucide/svelte": "^1.88.0",
     "@vercel/speed-insights": "^2.1.1",
     "dayjs": "^1.11.23",
+    "medium-zoom": "^1.1.2",
     "mode-watcher": "^1.1.0",
     "tailwind-variants": "^4.1.0"
   },
